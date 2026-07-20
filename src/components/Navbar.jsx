@@ -1,10 +1,12 @@
-import cart from "../../public/cart.svg";
+import cart_svg from "../../public/cart.svg";
 import lightmode from "../../public/lightmode.svg";
 import dark from "../../public/dark.svg";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { CartContext } from "../context/CartContext";
 
 export default function Navbar() {
   const [mode, setMode] = useState(false);
+  const { cart } = useContext(CartContext);
   return (
     <nav>
       <div className="logo">OFSits</div>
@@ -25,10 +27,15 @@ export default function Navbar() {
             </label>
           </div>{" "}
         </button>
-        <button className="cart">
-          <img src={cart} alt="cart" />
-          <p>2</p>
-        </button>
+        <a href="../pages/cart.jsx"></a>
+        {Object.entries(cart).length === 0 ? (
+          ""
+        ) : (
+          <button className="cart">
+            <img src={cart_svg} alt="cart" />
+            <p>{Object.entries(cart).length}</p>
+          </button>
+        )}
       </div>
     </nav>
   );

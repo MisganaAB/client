@@ -1,3 +1,7 @@
+import CartList from "../components/CartList";
+
 export default function Cart() {
-  return <>cart</>;
+  return (<>
+  <CartList />
+  </>);
 }

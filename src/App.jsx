@@ -1,5 +1,6 @@
 import Login from "./components/Login";
 import Navbar from "./components/Navbar";
+import Cart from "./pages/Cart";
 import Menu from "./pages/Menu";
 
 function App() {
@@ -8,6 +9,7 @@ function App() {
       <Navbar />
       <Menu />
       <Login />
+      <Cart />
     </>
   );
 }

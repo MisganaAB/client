@@ -7,7 +7,7 @@ export default function CartList() {
   console.log(cart);
   const food = ["fool", "burger", "tibs"];
   return (
-    <div className="cart-page">
+    <div className="cart-List">
       <div className="menu-list">
         {food.map((e, i) => {
           if (cart && cart[i] !== undefined) {

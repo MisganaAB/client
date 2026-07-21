@@ -7,13 +7,39 @@
   --border-color: green;
   --head-text-color: rgb(0, 0, 0);
   --item-body-text-color: rgb(173, 173, 173);
-  --hover-bg-color: rgb(255, 106, 0);
+  --btn-bg-color: rgb(255, 106, 0);
   --body-bg-color: rgb(231, 230, 230);
+  --body-dark-bg-color: rgb(231, 230, 230);
 }
-body {
-  background-color: var(--body-bg-color);
+body.light {
+  --border-color: green;
+  --head-text-color: rgb(0, 0, 0);
+  --item-body-text-color: rgb(173, 173, 173);
+  --btn-bg-color: rgb(255, 106, 0);
+  --input-bg-color: rgba(255, 106, 0, 0.427);
+  --body-bg-color: rgb(231, 230, 230);
+  --nav-border: rgba(0, 0, 0, 0.15);
 }
 
+/* Dark Theme Variables */
+body.dark {
+  --input-bg-color: rgba(255, 106, 0, 0.653);
+  --border-color: #22c55e;
+  --head-text-color: rgb(255, 255, 255);
+  --item-body-text-color: rgb(200, 200, 200);
+  --btn-bg-color: rgb(200, 70, 0);
+  --body-bg-color: rgb(30, 30, 30); /* Dark grey background */
+  --nav-border: rgba(255, 255, 255, 0.15);
+}
+
+/* Base Body Styles utilizing variables */
+body {
+  background-color: var(--body-bg-color);
+  color: var(--head-text-color);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease; /* Smooth toggle effect */
+}
 nav {
   padding: 20px;
   display: flex;
@@ -28,18 +54,56 @@ nav {
   font-weight: 800;
 }
 
+.card {
+  background-color: var(--card-bg) !important;
+  color: var(--card-text) !important;
+  border: 1px solid var(--border-color) !important;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  padding: 10px;
+  gap: 10px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Ensure secondary structural wrappers inside Bootstrap respect the changes */
+.card-body {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+.card-text {
+  color: var(--card-subtext) !important;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+}
 .cart {
   position: relative;
+  text-decoration: none;
   display: flex;
   align-items: center;
+  color: green;
   padding: 10px;
-  width: 100px;
+  width: auto;
   height: 40px;
   padding: 0 5px;
   border: none;
   background-color: orange;
   border-radius: 20px;
 }
+
+.cart h5 {
+  align-self: center;
+  margin: 5px 2px;
+}
+.cart img {
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+}
+
 .cart p {
   position: absolute;
   top: -5px;
@@ -66,21 +130,25 @@ nav {
   border: none;
   background-color: transparent;
 }
-.ItemCount button {
-  font-size: larger;
+.itemCount button {
+  font-size: large;
   padding: 10px;
 }
 
 .add-item {
   width: 100%;
-  background-color: none;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: 20px;
   padding: 5px;
+  background-color: var(--btn-bg-color);
+  box-shadow: 7px 6px 28px 1px rgba(0, 0, 0, 0.24);
+  transition: 0.2s all;
 }
-
-.add-item:hover {
-  background-color: var(--hover-bg-color);
+.add-item:active {
+  transform: scale(0.98);
+  /* Scaling button to 0.98 to its original size */
+  box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
+  /* Lowering the shadow */
 }
 
 .quantity-container {
@@ -88,26 +156,38 @@ nav {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 5px;
+  color: var(--card-text);
+  max-height: 40px;
   border-radius: 20px;
   border: 1px solid var(--border-color);
+  background-color: var(--input-bg-color);
 }
 .incre-btn,
 .decre-btn {
   border: none;
   background-color: transparent;
   font-size: 25px;
+  color: var(--card-text);
 }
+.incre-btn::after,
+.decre-btn::after {
+  transform: scale(0.98);
+  /* Scaling button to 0.98 to its original size */
+  box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
+  /* Lowering the shadow */
+}
+
 .amt-input {
   border: none;
   width: 90%;
   text-align: center;
   height: 100%;
-  padding: 10px;
-  font-size: 20px;
-}
-.amt-input:active-view-transition-type {
-  border: none;
+  padding: 3px;
+  font-size: 24px;
+  font-weight: 700;
+  color: inherit;
+  background-color: transparent;
+  outline: none;
 }
 
 .menu-list {
@@ -115,6 +195,7 @@ nav {
   gap: 20px;
   flex-wrap: wrap;
   width: 100%;
+  padding: 20px !important;
 }
 
 .categories {
@@ -134,6 +215,8 @@ nav {
   width: fit-content;
   height: fit-content;
   padding: 5px 20px;
+  display: flex;
+  flex-wrap: nowrap;
   border-radius: 7px;
 }
 
@@ -142,7 +225,7 @@ nav {
   border: 2px solid;
 }
 
-.cart-page {
+.cart- {
   margin: 0 20px 10px;
   display: flex;
 }

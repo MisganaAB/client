@@ -1,17 +1,25 @@
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Route,
+  RouterProvider,
+} from "react-router-dom";
 import Login from "./components/Login";
-import Navbar from "./components/Navbar";
 import Cart from "./pages/Cart";
 import Menu from "./pages/Menu";
+import RootLayout from "./layout/RootLayout";
 
 function App() {
-  return (
-    <>
-      <Navbar />
-      <Menu />
-      <Login />
-      <Cart />
-    </>
+  const router = createBrowserRouter(
+    createRoutesFromElements(
+      <Route path="/" element={<RootLayout />}>
+        <Route index element={<Menu />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/Login" element={<Login />} />
+      </Route>,
+    ),
   );
+  return <RouterProvider router={router} />;
 }
 
 export default App;

@@ -8,7 +8,7 @@ export default function FoodItem({ id, name }) {
   const quantity = cart[id] || 0;
 
   return (
-    <div className="card" style={{ width: "18rem", minWidth: "18rem" }}>
+    <div className="card">
       <img
         src="https://images.pexels.com/photos/7696496/pexels-photo-7696496.jpeg?auto=compress&cs=tinysrgb&h=350"
         className="card-img-top"

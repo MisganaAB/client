@@ -63,6 +63,8 @@ nav {
   border-radius: 10px;
   padding: 10px;
   gap: 10px;
+  width: 25rem;
+  min-width: 20rem;
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
@@ -72,8 +74,25 @@ nav {
 .card-body {
   background-color: transparent !important;
   color: inherit !important;
+  padding: 0 !important;
+}
+.name-price {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title {
+  width: auto;
+  display: -webkit-box;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
 }
 
+.price {
+  color: var(--btn-bg-color);
+}
 .card-text {
   color: var(--card-subtext) !important;
   line-clamp: 2;
@@ -228,4 +247,13 @@ nav {
 .cart- {
   margin: 0 20px 10px;
   display: flex;
+}
+
+@media (max-width: 916px) {
+  .menu-list {
+    justify-content: center;
+  }
+  .card {
+    min-width: 216px;
+  }
 }

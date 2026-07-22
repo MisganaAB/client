@@ -19,10 +19,12 @@ body.light {
   --input-bg-color: rgba(255, 106, 0, 0.427);
   --body-bg-color: rgb(231, 230, 230);
   --nav-border: rgba(0, 0, 0, 0.15);
+  --box-shadow-color: rgba(0, 0, 0, 0.503);
 }
 
 /* Dark Theme Variables */
 body.dark {
+  --box-shadow-color: rgba(255, 255, 255, 0.503);
   --input-bg-color: rgba(255, 106, 0, 0.653);
   --border-color: #22c55e;
   --head-text-color: rgb(255, 255, 255);
@@ -173,6 +175,7 @@ nav {
 .quantity-container {
   display: flex;
   align-items: center;
+  padding: 10px;
   justify-content: space-between;
   width: 100%;
   color: var(--card-text);
@@ -187,6 +190,7 @@ nav {
   background-color: transparent;
   font-size: 25px;
   color: var(--card-text);
+  padding-bottom: 3px;
 }
 .incre-btn::after,
 .decre-btn::after {
@@ -228,10 +232,11 @@ nav {
   gap: 20px;
   flex-wrap: nowrap;
   padding: 0 20px 10px;
+  z-index: 1;
 }
 
 .category {
-  width: fit-content;
+  width: auto;
   height: fit-content;
   padding: 5px 20px;
   display: flex;
@@ -247,6 +252,34 @@ nav {
 .cart- {
   margin: 0 20px 10px;
   display: flex;
+}
+
+.item-info {
+  display: flex;
+  gap: 20px;
+}
+.cart-item {
+  /* border: 1px solid; */
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 120px;
+  padding: 10px;
+  border-radius: 20px;
+  box-shadow: 0px 5px 15px 0 var(--box-shadow-color);
+}
+.cart-desc {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+.cart-img {
+  width: 120px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
 }
 
 @media (max-width: 916px) {

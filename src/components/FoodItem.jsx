@@ -18,7 +18,7 @@ export default function FoodItem({ id, name }) {
       <div className="card-body">
         <div className="name-price">
           <h5 className="card-title">{name}</h5>
-          <h5 className="price">$50.01</h5>
+          <h5 className="price">340 birr</h5>
         </div>
 
         <p className="card-text">

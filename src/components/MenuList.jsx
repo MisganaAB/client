@@ -1,4 +1,5 @@
 import FoodItem from "./FoodItem";
+import Login from "./Login";
 
 export default function MenuList() {
   const food = ["fool", "burger", "tibs"];
@@ -7,6 +8,7 @@ export default function MenuList() {
       {food.map((e, i) => (
         <FoodItem key={i} id={i} name={e} />
       ))}
+      <Login />
     </div>
   );
 }

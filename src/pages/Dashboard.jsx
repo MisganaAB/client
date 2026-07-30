@@ -2,6 +2,7 @@ import { useState } from "react";
 import AdminNav from "../components/AdminNav";
 import Header from "../components/Header";
 import StatCard from "../components/StatCard";
+import Chart from "../components/Chart";
 
 export default function Dashboard() {
   const [subTab, setSubTab] = useState("analytics");
@@ -34,11 +35,17 @@ export default function Dashboard() {
             Tables
           </div>
         </div>
+        <div className="cards">
+          <StatCard statTitle={"Today's Revenue"} count={64.99} />
+          <StatCard statTitle={"Today's Order"} count={24} />
+          <StatCard statTitle={"Active Tables"} count={4} />
+          <StatCard statTitle={"Active Tables"} count={4} />
+        </div>
         <section className="analytics">
-          <div className="cards">
-            <StatCard statTitle={"Today's Revenue"} count={64.99} />
-            <StatCard statTitle={"Today's Order"} count={24} />
-            <StatCard statTitle={"Active Tables"} count={4} />
+          <div className="review">
+            <div className="chart">
+              <Chart />
+            </div>
           </div>
         </section>
       </section>

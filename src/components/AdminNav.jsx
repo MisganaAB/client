@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import signout from "../assets/signout.svg";
 
-export default function AdminNav({tab, onchange}) {
+export default function AdminNav({ tab, onchange }) {
   return (
     <div className="admin-nav">
       <div className="top-part">
@@ -32,7 +32,9 @@ export default function AdminNav({tab, onchange}) {
             xmlns="http://www.w3.org/2000/svg"
             width="20"
             height="20"
-            fill="currentColor"
+            fill={
+              tab === "kitchen" ? "rgb(255, 255, 255)" : "rgb(161, 161, 170)"
+            }
             class="bi bi-fork-knife"
             viewBox="0 0 16 16"
           >
@@ -49,7 +51,9 @@ export default function AdminNav({tab, onchange}) {
             xmlns="http://www.w3.org/2000/svg"
             width="16"
             height="16"
-            fill="currentColor"
+            fill={
+              tab === "cashier" ? "rgb(255, 255, 255)" : "rgb(161, 161, 170)"
+            }
             class="bi bi-currency-dollar"
             viewBox="0 0 16 16"
           >

@@ -8,7 +8,7 @@ export default function Header({ pageName }) {
   }
   return (
     <header>
-      <h3>{handleName()}</h3>
+      {handleName()}
       <ThemSwitch />
     </header>
   );

@@ -5,13 +5,20 @@
 }
 :root {
   --border-color: green;
+  --stat-card-bg-color: rgb(30, 41, 59);
   --head-text-color: rgb(0, 0, 0);
   --item-body-text-color: rgb(173, 173, 173);
   --btn-bg-color: rgb(255, 106, 0);
   --body-bg-color: rgb(231, 230, 230);
   --body-dark-bg-color: rgb(231, 230, 230);
+  --nav-bg-color: rgb(30, 32, 35);
+  --active-text-color: rgb(255, 255, 255);
+  --shadow-color: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 body.light {
+  --stat-card-bg-color: rgb(250, 250, 250);
+  --active-text-color: rgb(255, 255, 255);
+  --default-text-color: rgb(148, 163, 184);
   --border-color: green;
   --head-text-color: rgb(0, 0, 0);
   --item-body-text-color: rgb(173, 173, 173);
@@ -21,10 +28,18 @@ body.light {
   --nav-border: rgba(0, 0, 0, 0.15);
   --box-shadow-color: rgba(0, 0, 0, 0.503);
   --btn-shadow-color: rgba(0, 0, 0, 0.503);
+  --side-panel-bg-color: rgb(30, 41, 59);
+  --hover-bg-color: rgba(255, 106, 0, 0.534);
+  --shadow-color: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
 }
 
 /* Dark Theme Variables */
 body.dark {
+  --shadow-color: 0 4px 6px -1px rgba(255, 255, 255, 0.5);
+  --stat-card-bg-color: rgb(39, 39, 42);
+  --hover-bg-color: rgba(255, 106, 0, 0.534);
+  --active-text-color: rgb(255, 255, 255);
+  --default-text-color: rgb(148, 163, 184);
   --box-shadow-color: rgba(255, 255, 255, 0.503);
   --btn-shadow-color: rgba(255, 255, 255, 0.503);
   --input-bg-color: rgba(255, 106, 0, 0.653);
@@ -34,6 +49,7 @@ body.dark {
   --btn-bg-color: rgb(200, 70, 0);
   --body-bg-color: rgb(30, 30, 30); /* Dark grey background */
   --nav-border: rgba(255, 255, 255, 0.15);
+  --side-panel-bg-color: rgb(30, 41, 59);
 }
 
 /* Base Body Styles utilizing variables */
@@ -334,28 +350,38 @@ nav {
   border: 1px solid;
   flex-direction: column;
   justify-content: space-between;
+  background-color: var(--side-panel-bg-color);
   padding: 10px;
   gap: 10px;
 }
 .top-part h1 {
+  color: var(--btn-bg-color);
   margin: 20px;
 }
 
 .nav-btn {
   text-decoration: none;
-  color: var(--head-text-color);
+  color: var(--default-text-color);
+  font-weight: 500;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 10px 10px;
   transition: 0.3 all;
   text-transform: capitalize;
+  color: rgb(161, 161, 170);
+}
+.nav-btn:hover {
+  background-color: var(--hover-bg-color);
+  border-radius: 12px;
 }
 .nav-btn:active {
   transform: scale(0.98);
 }
 .active {
   background-color: var(--btn-bg-color);
+  border-radius: 12px;
+  color: var(--active-text-color);
 }
 
 .login-status {
@@ -429,8 +455,11 @@ nav {
   display: flex;
   flex-direction: column;
   width: 86%;
+  gap: 30px;
   height: 100%;
   border: 1px solid;
+  overflow-y: auto;
+  overflow-x: none;
 }
 header {
   display: flex;
@@ -440,10 +469,12 @@ header {
   border: 1px solid;
   width: 100%;
   height: fit-content;
+  background-color: var(--side-panel-bg-color);
 }
 header h3 {
   display: flex;
   align-items: center;
+  color: var(--btn-bg-color);
   margin: 0;
 }
 
@@ -452,8 +483,9 @@ header h3 {
   padding: 7px 5px;
   flex-wrap: nowrap;
   justify-content: space-around;
-  border: 1px solid;
-  margin: 30px 30px;
+  border: 1px solid var(--btn-bg-color);
+  border-radius: 12px;
+  margin: 0 30px;
 }
 .sub-tab {
   display: flex;
@@ -471,15 +503,24 @@ header h3 {
 
 .cards {
   display: flex;
-  border: 1px solid green;
   justify-content: space-evenly;
+  /* flex-direction: column; */
+  align-self: center;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 20px;
+  gap: 16px;
 }
 
 .stat {
-  border: 1px solid;
-  width: 300px;
-  min-width: 150px;
+  align-self: center;
+  width: 200px;
+  /* min-width: 6rem;
+  max-width: 14rem; */
   padding: 10px 20px;
+  border-radius: 14px;
+  background-color: var(--stat-card-bg-color);
+  box-shadow: var(--shadow-color);
 }
 .stat-title {
   text-transform: uppercase;
@@ -487,9 +528,29 @@ header h3 {
   font-weight: 700;
 }
 .count {
-  font-size: 35px;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--btn-bg-color);
+}
+.count span {
+  font-size: 26px;
+}
+.analytics {
+  padding: 0 30px 30px;
+}
+.review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 420px;
+}
+.chart {
+  width: inherit;
+  height: 100%;
+  border: 1px solid;
+  padding: 20px;
 }
 
 @media (max-width: 916px) {
@@ -498,5 +559,12 @@ header h3 {
   }
   .card {
     min-width: 216px;
+  }
+  .review {
+    flex-direction: column;
+    height: fit-content;
+  }
+  .chart {
+    width: 100%;
   }
 }

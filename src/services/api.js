@@ -70,6 +70,9 @@ class ApiService {
     const query = available ? "?available=true" : "";
     return this.request(`/menu${query}`);
   }
+  getCategories() {
+    return this.request(`/categories`);
+  }
 
   getMenuItem(id) {
     return this.request(`/menu/${id}`);

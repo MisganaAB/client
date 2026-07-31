@@ -2,29 +2,22 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import AmountStepper from "./AmountStepper";
 
-export default function FoodItem({ id, name }) {
+export default function FoodItem({ id, name, img, desc, price }) {
   const { cart, handleIncrement } = useContext(CartContext);
 
   const quantity = cart[id] || 0;
 
   return (
     <div className="card">
-      <img
-        src="https://images.pexels.com/photos/7696496/pexels-photo-7696496.jpeg?auto=compress&cs=tinysrgb&h=350"
-        className="card-img-top"
-        alt={name}
-      />
+      <img src={img} className="card-img-top" alt={name} />
 
       <div className="card-body">
         <div className="name-price">
           <h5 className="card-title">{name}</h5>
-          <h5 className="price">340 birr</h5>
+          <h5 className="price">{price} birr</h5>
         </div>
 
-        <p className="card-text">
-          Some quick example text to build on the card title and make up the
-          bulk of the card’s content.
-        </p>
+        <p className="card-text">{desc}</p>
 
         {quantity > 0 ? (
           <div className="itemCount">

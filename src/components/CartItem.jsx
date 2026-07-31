@@ -1,6 +1,6 @@
 import AmountStepper from "./AmountStepper";
 
-export default function CartItem({ id, name, min, max }) {
+export default function CartItem({ id, name, min, max,price }) {
   return (
     <div className="cart-item">
       <div className="item-info">
@@ -11,7 +11,7 @@ export default function CartItem({ id, name, min, max }) {
         />
         <div className="cart-desc">
           <h5>{name}</h5>
-          <h6>340 birr</h6>
+          <h6>{price} birr</h6>
         </div>
       </div>
 

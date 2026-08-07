@@ -4,6 +4,7 @@
   margin: 0;
 }
 :root {
+  --card-bg: black;
   --border-color: green;
   --stat-card-bg-color: rgb(30, 41, 59);
   --head-text-color: rgb(0, 0, 0);
@@ -16,6 +17,7 @@
   --shadow-color: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 body.light {
+  --card-bg: white;
   --stat-card-bg-color: rgb(250, 250, 250);
   --active-text-color: rgb(255, 255, 255);
   --default-text-color: rgb(148, 163, 184);
@@ -36,7 +38,7 @@ body.light {
 
 /* Dark Theme Variables */
 body.dark {
-  --secondary-bg-color: #76520e;
+  --secondary-bg-color: #76520e98;
   --shadow-color: 0 4px 6px -1px rgba(255, 255, 255, 0.5);
   --stat-card-bg-color: rgb(39, 39, 42);
   --hover-bg-color: rgba(255, 106, 0, 0.534);
@@ -86,7 +88,7 @@ nav {
 .card {
   background-color: var(--card-bg) !important;
   color: var(--card-text) !important;
-  border: 1px solid var(--border-color) !important;
+  /* border: 1px solid var(--border-color) !important; */
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -98,6 +100,7 @@ nav {
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
+  box-shadow: var(--shadow-color);
 }
 .card-img-top {
   object-fit: cover !important;
@@ -127,49 +130,94 @@ nav {
 
 .price {
   color: var(--btn-bg-color);
+  font-size: 1.2rem;
+  width: fit-content;
+  text-wrap: nowrap;
 }
 .card-text {
   color: var(--card-subtext) !important;
   line-clamp: 2;
   -webkit-line-clamp: 2;
 }
-.cart {
+.form-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Target the switch checkbox only when it is active/checked */
+.form-check.form-switch .form-check-input:checked {
+  background-color: var(--btn-bg-color);
+  border-color: var(--btn-bg-color);
+}
+
+/* Ensure the background-color and background-image transitions are perfectly smooth */
+.form-check.form-switch .form-check-input {
+  transition:
+    background-color 0.3s ease-in-out,
+    border-color 0.3s ease-in-out,
+    background-position 0.2s ease-in-out !important;
+}
+
+.form-check-label {
+  background-color: var(--secondary-bg-color);
+  border-radius: 20px;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-tag {
   position: relative;
+  gap: 10px;
   text-decoration: none;
   display: flex;
   align-items: center;
+  justify-content: start;
   color: green;
   padding: 10px;
   width: auto;
   height: 40px;
-  padding: 0 5px;
+  padding: 0 20px;
   border: none;
   background-color: orange;
   border-radius: 20px;
 }
 
-.cart h5 {
+.cart-tag h5 {
   align-self: center;
+  font-size: 1rem;
+  font-weight: 700;
+  outline: nowrap;
+  color: var(--active-text-color);
   margin: 5px 2px;
 }
-.cart img {
+.cart-tag img {
   width: 20px;
   height: 20px;
   margin-left: 2px;
 }
 
-.cart p {
+.cart-tag p {
   position: absolute;
   top: -5px;
   right: -5px;
   color: yellow;
   background-color: red;
   border-radius: 50%;
-  font-size: 16px;
+  border: 1px solid;
+  font-size: 12px;
   /* padding: 5px; */
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
   text-align: center;
+}
+.cart-quantity {
+  display: flex;
+  align-items: center !important;
+  justify-content: center !important;
+  /* margin: 10px; */
+  border-radius: 50%;
 }
 
 .cart-mode-container {
@@ -177,7 +225,7 @@ nav {
   /* border: 1px solid; */
   flex-wrap: nowrap;
   width: fit-content;
-  gap: 20px;
+  gap: 12px;
   padding: 10px 20px;
 }
 .mode {
@@ -194,7 +242,10 @@ nav {
   border: none;
   border-radius: 20px;
   padding: 5px;
+  color: var(--active-text-color);
   background-color: var(--btn-bg-color);
+  font-weight: 600;
+  text-transform: capitalize;
   box-shadow: 0px 0 8px 3px var(--btn-shadow-color);
   transition: 0.3s all;
 }
@@ -264,6 +315,7 @@ nav {
   display: flex;
   gap: 20px;
   flex-wrap: nowrap;
+  background-color: var(--body-bg-color);
   padding: 0 20px 10px;
   z-index: 1;
   margin-top: 10px;
@@ -286,26 +338,29 @@ nav {
 
 .menu {
   margin: 0 20px 10px;
-  border: 2px solid;
 }
 
-.cart- {
+/* .cart- {
   margin: 0 20px 10px;
   display: flex;
-}
+} */
 
 .item-info {
   display: flex;
-  gap: 20px;
+  padding: 10px 0;
+  /* height: 99%; */
+  width: 100%;
+  gap: 10px;
 }
 .cart-item {
   /* border: 1px solid; */
   width: 100%;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 120px;
-  padding: 10px;
+  height: fit-content;
+  /* padding: 20px 0 20px 10px; */
   border-radius: 20px;
   box-shadow: 0px 5px 15px 0 var(--box-shadow-color);
 }
@@ -313,20 +368,35 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: start;
-  justify-content: center;
+  justify-content: space-between;
+  /* border: 1px solid; */
+  padding: 12px;
+  width: 100%;
+}
+.quant-cart {
+  display: flex !important;
+  flex-direction: row;
+  width: 100% !important;
+  justify-content: space-between !important;
 }
 .cart-img {
   width: 120px;
-  height: 100%;
+  max-width: 120px;
+  min-width: 120px;
+  height: 120px;
+  min-height: 70px;
   object-fit: cover;
   border-radius: 20px;
 }
 .total {
   display: flex;
   align-items: center;
+  position: sticky;
+  top: 0;
+  background-color: var(--body-bg-color);
   justify-content: space-between;
-  padding: 10px 16px;
-  border: 2px solid;
+  padding: 16px 16px 10px;
+  border-bottom: 2px solid;
 }
 .back {
   display: flex;
@@ -570,6 +640,53 @@ header h3 {
   height: 100%;
   border: 1px solid;
   padding: 20px;
+}
+.emptyMessage-container {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  align-items: center;
+  top: 20%;
+  left: 50;
+  width: 100%;
+}
+.emptyMessage-container img {
+  width: 100px;
+  height: 100px;
+}
+.emptyMessage-container h4 {
+  text-align: center;
+  color: var(--default-text-color);
+}
+.emptyMessage-container .backTo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 5px 16px;
+  border-radius: 20px;
+  color: var(--head-text-color);
+  background-color: var(--btn-bg-color);
+}
+
+@media (max-width: 580px) {
+  .cart-desc h5 {
+    font-size: 1rem;
+  }
+  .cart-desc {
+    padding: 10px 10px;
+    flex-direction: row;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quant-cart {
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: column !important;
+  }
 }
 
 @media (max-width: 916px) {

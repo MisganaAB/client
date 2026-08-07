@@ -5,21 +5,26 @@ import { Link } from "react-router-dom";
 import ThemSwitch from "./ThemeSwitch";
 
 export default function Navbar() {
-  const { cart } = useContext(CartContext);
+  const { cart, totalPrice } = useContext(CartContext);
+
+  const itemCount = Object.values(cart).reduce(
+    (sum, qty) => sum + Number(qty || 0),
+    0,
+  );
+
   return (
     <nav>
       <div className="logo">OFSits</div>
       <div className="cart-mode-container">
-        {/* <button className="mode" onClick={() => setMode(!mode)}> */}
-        <ThemSwitch /> {/* </button> */}
+        <ThemSwitch />
         <a href="../pages/cart.jsx"></a>
         {Object.entries(cart).length === 0 ? (
           ""
         ) : (
-          <Link to="/cart" className="cart">
+          <Link to="/cart" className="cart-tag">
             <img src={cart_svg} alt="cart" />
-            <h5>$23</h5>
-            <p>{Object.entries(cart).length}</p>
+            <h5>{totalPrice} br</h5>
+            <p>{itemCount}</p>
           </Link>
         )}
       </div>

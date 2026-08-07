@@ -1,8 +1,22 @@
+import { useCallback, useContext, useMemo, useState } from "react";
 import { CartContext } from "./CartContext";
-import { useState } from "react";
+import { MenuContext } from "./MenuContext";
 
 export default function CartProvider({ children }) {
   const [cart, setCart] = useState({});
+  const { menuItems = [] } = useContext(MenuContext);
+
+  const findTotalCost = useCallback(() => {
+    return Object.keys(cart).reduce((sum, cartItemId) => {
+      const item = menuItems.find((m) => String(m.id) === String(cartItemId));
+      if (!item) return sum;
+
+      const quantity = Number(cart[cartItemId]) || 0;
+      return sum + item.price * quantity + item.price * 0.15;
+    }, 0);
+  }, [cart, menuItems]);
+
+  const totalPrice = useMemo(() => findTotalCost(), [findTotalCost]);
 
   function handleIncrement(id) {
     setCart((prev) => ({
@@ -53,6 +67,8 @@ export default function CartProvider({ children }) {
         handleIncrement,
         handleDecrement,
         handleInputChange,
+        totalPrice,
+        findTotalCost,
       }}
     >
       {children}

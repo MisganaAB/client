@@ -12,9 +12,14 @@ export default function CartList() {
         {Object.keys(cart).length !== 0 &&
           menuItems.map((e) => {
             if (e.id && `${e.id}` in cart) {
-              console.log(cart);
               return (
-                <CartItem key={e.id} id={e.id} name={e.name} price={e.price} />
+                <CartItem
+                  key={e.id}
+                  id={e.id}
+                  name={e.name}
+                  price={e.price}
+                  img={e.image_url}
+                />
               );
             }
           })}

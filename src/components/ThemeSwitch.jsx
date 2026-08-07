@@ -8,18 +8,23 @@ export default function ThemSwitch() {
 
   return (
     <div className="form-check form-switch">
-      <input
+      {/* <input
         className="form-check-input"
         type="checkbox"
         role="switch"
         id="switchCheckChecked"
         checked={mode === "dark" ? true : false}
         onChange={() => {
+        }}
+        /> */}
+      <label
+        onClick={() => {
           setMode(() => (mode === "light" ? "dark" : "light"));
           toggleTheme();
         }}
-      />
-      <label className="form-check-label" htmlFor="switchCheckChecked">
+        className="form-check-label"
+        htmlFor="switchCheckChecked"
+      >
         <img
           src={mode === "dark" ? lightmode : dark}
           alt={mode === "light" ? "light" : "dark"}

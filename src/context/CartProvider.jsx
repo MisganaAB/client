@@ -7,16 +7,21 @@ export default function CartProvider({ children }) {
   const { menuItems = [] } = useContext(MenuContext);
 
   const findTotalCost = useCallback(() => {
-    return Object.keys(cart).reduce((sum, cartItemId) => {
+    const total = Object.keys(cart).reduce((sum, cartItemId) => {
       const item = menuItems.find((m) => String(m.id) === String(cartItemId));
       if (!item) return sum;
 
       const quantity = Number(cart[cartItemId]) || 0;
-      return sum + item.price * quantity + item.price * 0.15;
+      return sum + item.price * quantity * 1.15;
     }, 0);
+    return Math.round((total + Number.EPSILON) * 100) / 100;
   }, [cart, menuItems]);
 
   const totalPrice = useMemo(() => findTotalCost(), [findTotalCost]);
+
+  function clearCart() {
+    setCart({});
+  }
 
   function handleIncrement(id) {
     setCart((prev) => ({
@@ -67,6 +72,7 @@ export default function CartProvider({ children }) {
         handleIncrement,
         handleDecrement,
         handleInputChange,
+        clearCart,
         totalPrice,
         findTotalCost,
       }}

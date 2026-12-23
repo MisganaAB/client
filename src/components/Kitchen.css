@@ -1,0 +1,373 @@
+/* Kitchen Component Styles */
+
+.connection-warning,
+.status-error {
+  padding: 12px 20px;
+  margin: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideDown 0.3s ease;
+}
+
+.connection-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border-left: 4px solid #ffc107;
+}
+
+.status-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-left: 4px solid #dc3545;
+}
+
+/* Order Count Badges */
+.order-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  margin-left: 8px;
+  background-color: var(--btn-bg-color);
+  color: white;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pending-count {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.preparing-count {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.ready-count {
+  background-color: #28a745;
+  color: white;
+}
+
+/* Order Item Styling */
+.ordered {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  background-color: var(--secondary-bg-color);
+  border-radius: 8px;
+  border-left: 4px solid var(--btn-bg-color);
+  transition: all 0.3s ease;
+}
+
+.ordered:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.order-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--tertiary-bg-color, rgba(0, 0, 0, 0.1));
+}
+
+.order-num {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.order-num p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--card-text);
+  text-transform: uppercase;
+}
+
+.order-num h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--btn-bg-color);
+}
+
+.table-num {
+  font-weight: 600;
+  color: var(--card-text);
+  background-color: var(--body-bg-color);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.order-time {
+  font-size: 11px;
+  color: var(--card-text);
+  opacity: 0.7;
+}
+
+/* Order List */
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background-color: var(--body-bg-color);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.item-name {
+  flex: 1;
+  font-weight: 500;
+  color: var(--card-text);
+}
+
+.item-price {
+  color: var(--btn-bg-color);
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.sender-container {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sender {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.preparing-btn {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.preparing-btn:hover:not(:disabled) {
+  background-color: #ffb300;
+  transform: translateY(-2px);
+}
+
+.ready-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.ready-btn:hover:not(:disabled) {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.cancel-btn-kitchen {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  font-weight: 600;
+  max-width: 120px;
+}
+
+.cancel-btn-kitchen:hover:not(:disabled) {
+  background-color: #fecaca;
+  color: #b91c1c;
+  transform: translateY(-2px);
+}
+
+.sender:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ready-badge {
+  flex: 1;
+  padding: 10px 15px;
+  background-color: #d4edda;
+  color: #155724;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Empty State */
+.empty-orders {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--card-text);
+  opacity: 0.6;
+}
+
+.empty-orders p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Activities Grid */
+.activities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.active-display {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-bg-color);
+  border-radius: 8px;
+  border: 1px solid var(--tertiary-bg-color, rgba(0, 0, 0, 0.1));
+  overflow: hidden;
+}
+
+.active-display header {
+  background-color: var(--side-panel-bg-color);
+  padding: 15px;
+  font-weight: 600;
+  color: var(--btn-bg-color);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.active-orders,
+.active-kitchen,
+.active-ready {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Kitchen Stats Footer */
+.kitchen-stats {
+  display: flex;
+  gap: 15px;
+  padding: 15px 20px;
+  background-color: var(--side-panel-bg-color);
+  border-top: 1px solid var(--tertiary-bg-color, rgba(0, 0, 0, 0.1));
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--card-text);
+  text-transform: uppercase;
+}
+
+.stat-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  background-color: var(--btn-bg-color);
+  color: white;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.connection-status.connected {
+  color: #28a745;
+}
+
+.connection-status.disconnected {
+  color: #dc3545;
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .activities {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .activities {
+    grid-template-columns: 1fr;
+  }
+
+  .kitchen-stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .stat-item {
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px;
+    background-color: var(--body-bg-color);
+    border-radius: 4px;
+  }
+
+  .ordered {
+    padding: 12px;
+  }
+
+  .sender {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

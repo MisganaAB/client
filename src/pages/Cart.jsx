@@ -17,7 +17,7 @@ export default function Cart() {
           </Link>
           <h3>Your Order</h3>
         </div>
-          {/* <h3 className="price">{totalPrice} birr</h3> */}
+        <h3 className="price">{totalPrice} birr</h3>
       </div>
       {totalPrice ? (
         <CartList />

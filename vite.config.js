@@ -5,4 +5,8 @@ import svgr from "vite-plugin-svgr"
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), svgr()],
+  server: {
+    host: true, // Listen on all network addresses (0.0.0.0) so phones can connect
+    port: 5173,
+  },
 })

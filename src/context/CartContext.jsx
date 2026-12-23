@@ -7,5 +7,6 @@ export const CartContext = createContext({
   handleIncrement: () => {},
   handleDecrement: () => {},
   handleInputChange: () => {},
+  clearCart: () => {},
 });
 export const useCart = () => useContext(CartContext);

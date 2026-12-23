@@ -1,16 +1,21 @@
-import {  useContext } from "react";
+import { useContext } from "react";
 import FoodItem from "./FoodItem";
 import { MenuContext } from "../context/MenuContext";
-import Login from "./Login";
 
 export default function MenuList({ activeCategoryId }) {
-  const {menuItems,loading, error } = useContext(MenuContext);
+  const { menuItems, category, loading, error } = useContext(MenuContext);
 
   if (loading) return <div>Loading menu...</div>;
   if (error) return <div>Error: {error}</div>;
-  const menuFilter = menuItems && menuItems.filter(
-    (item) => item.category_id === activeCategoryId,
-  );
+
+  const targetCategory = activeCategoryId || category?.[0]?.id;
+  const menuFilter = targetCategory
+    ? (menuItems || []).filter((item) => item.category_id === targetCategory)
+    : (menuItems || []);
+
+  if (!menuFilter || menuFilter.length === 0) {
+    return <div style={{ padding: "40px", textAlign: "center", color: "#666" }}>No menu items available for this category.</div>;
+  }
 
   return (
     <div className="menu-list">
@@ -26,7 +31,6 @@ export default function MenuList({ activeCategoryId }) {
           />
         );
       })}
-      <Login />
     </div>
   );
 }

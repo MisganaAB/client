@@ -6,6 +6,7 @@ export default function ThemeProvider({ children }) {
     const savedTheme = localStorage.getItem("app-theme");
     return savedTheme ? savedTheme : "light";
   });
+  const [showNav, setShowNav] = useState(false);
 
   // 2. Side Effect: Whenever theme changes, update DOM and localStorage
   useEffect(() => {
@@ -20,7 +21,7 @@ export default function ThemeProvider({ children }) {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   }
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, showNav, setShowNav }}>
       {children}
     </ThemeContext.Provider>
   );

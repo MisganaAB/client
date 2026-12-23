@@ -5,15 +5,18 @@ import CartProvider from "./context/CartProvider.jsx";
 import ThemeProvider from "./context/ThemeProvider.jsx";
 import { AuthProvider } from "./context/AuthProvider.jsx";
 import MenuProvider from "./context/MenuProvider.jsx";
+import OrderSocketProvider from "./context/OrderSocketProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <AuthProvider>
     <MenuProvider>
-      <CartProvider>
-        <ThemeProvider>
-          <App />
-        </ThemeProvider>
-      </CartProvider>
+      <OrderSocketProvider>
+        <CartProvider>
+          <ThemeProvider>
+            <App />
+          </ThemeProvider>
+        </CartProvider>
+      </OrderSocketProvider>
     </MenuProvider>
   </AuthProvider>,
 );

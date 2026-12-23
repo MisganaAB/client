@@ -4,7 +4,9 @@ import { AuthContext } from "./AuthContext";
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(!!localStorage.getItem(`token`));
+  const [loading, setLoading] = useState(!!localStorage.getItem("access_token"));
+  const [tab, setTab] = useState("dashboard");
+  const handleTab = (tab) => setTab(`${tab}`);
   const fetchUser = async () => {
     try {
       const response = await api.getMe();
@@ -23,7 +25,7 @@ export const AuthProvider = ({ children }) => {
       setTimeout(() => {
         fetchUser();
       }, 0);
-    } 
+    }
   }, []);
 
   const login = async (email, password) => {
@@ -55,8 +57,9 @@ export const AuthProvider = ({ children }) => {
     isKitchen: user?.role === "kitchen",
     isWaiter: user?.role === "waiter",
     isCashier: user?.role === "cashier",
+    tab,
+    handleTab,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
-

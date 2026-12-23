@@ -23,7 +23,7 @@ export default function Navbar() {
         ) : (
           <Link to="/cart" className="cart-tag">
             <img src={cart_svg} alt="cart" />
-            <h5>{totalPrice} br</h5>
+            <h5 className="cart-tag-price">{totalPrice} br</h5>
             <p>{itemCount}</p>
           </Link>
         )}
